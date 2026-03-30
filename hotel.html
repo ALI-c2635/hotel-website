@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>فندق</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+            text-align: center;
+            padding: 20px;
+        }
+        img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+        }
+        .button {
+            background-color: #008CBA;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            display: inline-block;
+            margin: 10px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <h1>فندقنا الفاخر</h1>
+    <img src="https://www.almrsal.com/wp-content/uploads/2014/11/Deluxe-Rooms-in-Hotel-Conrad-Dubai.jpg" alt="فندق">
+    <p>استمتع بإقامة فاخرة مع أفضل الخدمات.</p>
+    <form action="#" method="post">
+        <label for="name">الاسم:</label>
+        <input type="text" id="name" name="name" required>
+
+        <label for="email">البريد الإلكتروني:</label>
+        <input type="email" id="email" name="email" required>
+
+        <label for="phone">رقم الهاتف:</label>
+        <input type="tel" id="phone" name="phone" required>
+
+        <label for="date">تاريخ الحجز:</label>
+        <input type="date" id="date" name="date" required>
+
+        <input type="submit" value="احجز الآن">
+    </form>
+
+<a href="javascript:history.back()" style="position: fixed; top: 20px; left: 20px; background-color: rgba(255,255,255,0.9); color: #333; padding: 10px 20px; border-radius: 30px; text-decoration: none; z-index: 9999; font-family: Tajawal, Arial, sans-serif; font-weight:bold; box-shadow: 0 4px 10px rgba(0,0,0,0.2); transition: all 0.3s ease; border: 1px solid #ccc; font-size: 16px;" onmouseover="this.style.backgroundColor='#e41313'; this.style.color='white';" onmouseout="this.style.backgroundColor='rgba(255,255,255,0.9)'; this.style.color='#333';">
+    &larr; العودة للخلف
+</a>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    document.querySelectorAll("form").forEach(form => {
+        form.addEventListener("submit", function(e) {
+            e.preventDefault();
+            Swal.fire({
+                title: 'تأكيد!',
+                text: 'تمت العملية بنجاح',
+                icon: 'success',
+                confirmButtonText: 'حسناً',
+                confirmButtonColor: '#e41313'
+            });
+            form.reset();
+        });
+    });
+});
+</script>
+</body>
+</html>

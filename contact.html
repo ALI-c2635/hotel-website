@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تواصل معنا - نادي الجولف</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <style>
+        :root {
+            --primary: #FF416C;
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            min-height: 100vh;
+            color: #f8fafc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+
+        .back-btn {
+            position: fixed;
+            top: 25px;
+            right: 25px;
+            background: rgba(255,255,255,0.1);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 30px;
+            text-decoration: none;
+            backdrop-filter: blur(5px);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: bold;
+            z-index: 100;
+        }
+
+        .back-btn:hover {
+            background: rgba(255,255,255,0.2);
+            transform: translateX(-5px);
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            max-width: 1000px;
+            background: var(--card-bg);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5);
+            width: 100%;
+        }
+
+        .contact-info {
+            background: linear-gradient(135deg, #FF4B2B, #FF416C);
+            padding: 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .info-header h2 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+
+        .info-header p {
+            color: rgba(255,255,255,0.9);
+            font-size: 1.1rem;
+            margin-bottom: 40px;
+        }
+
+        .social-cards {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .social-card {
+            background: rgba(255,255,255,0.15);
+            padding: 20px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-decoration: none;
+            color: white;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .social-card:hover {
+            background: rgba(255,255,255,0.3);
+            transform: scale(1.05);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .social-card i {
+            font-size: 2rem;
+        }
+        
+        .social-card .icon-insta { color: #fff; }
+        .social-card .icon-mail { color: #fff; }
+
+        .social-card div h4 {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+        
+        .social-card div p {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            direction: ltr; /* To keep emails/handles looking correct */
+            text-align: right;
+        }
+
+        .contact-form-section {
+            padding: 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #94a3b8;
+            font-weight: 500;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            outline: none;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            border-color: var(--primary);
+            background: rgba(255,255,255,0.1);
+        }
+
+        .submit-btn {
+            background: linear-gradient(to right, #FF4B2B, #FF416C);
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 20px rgba(255, 65, 108, 0.3);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 25px rgba(255, 65, 108, 0.4);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+            .contact-info, .contact-form-section {
+                padding: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <a href="javascript:history.back()" class="back-btn">
+        <i class="fas fa-arrow-right"></i> العودة للخلف
+    </a>
+
+    <div class="container">
+        <!-- Contact Info Side -->
+        <div class="contact-info">
+            <div class="info-header">
+                <h2>يسعدنا تواصلك معنا</h2>
+                <p>نحن هنا للرد على استفساراتك وتلبية متطلباتك بأسرع وقت ممكن!</p>
+            </div>
+
+            <div class="social-cards">
+                <a href="mailto:alialmousa705@gmail.com" class="social-card">
+                    <i class="fas fa-envelope icon-mail"></i>
+                    <div>
+                        <h4>البريد الإلكتروني</h4>
+                        <p>alialmousa705@gmail.com</p>
+                    </div>
+                </a>
+
+                <a href="https://www.instagram.com/qpkl.a?igsh=MWR5N2F5bHF1bmI4Yg==" target="_blank" class="social-card">
+                    <i class="fab fa-instagram icon-insta"></i>
+                    <div>
+                        <h4>إنستغرام</h4>
+                        <p>qpkl.a@</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+        <!-- Form Side -->
+        <div class="contact-form-section">
+            <form id="contactForm">
+                <div class="form-group">
+                    <label>الاسم بالكامل</label>
+                    <input type="text" placeholder="اكتب اسمك هنا" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>البريد الإلكتروني</label>
+                    <input type="email" placeholder="example@gmail.com" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>رقم الهاتف</label>
+                    <input type="tel" placeholder="00962..." required>
+                </div>
+                
+                <div class="form-group">
+                    <label>رسالتك</label>
+                    <textarea placeholder="اكتب استفسارك أو رسالتك هنا..." required></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn">إرسال الرسالة <i class="fas fa-paper-plane" style="margin-right:8px;"></i></button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const btn = document.querySelector('.submit-btn');
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> جاري الإرسال...';
+            
+            setTimeout(() => {
+                btn.innerHTML = 'إرسال الرسالة <i class="fas fa-paper-plane" style="margin-right:8px;"></i>';
+                
+                Swal.fire({
+                    title: 'تم الإرسال بنجاح!',
+                    text: 'لقد استلمنا رسالتك، وسنقوم بالرد عليك في أقرب وقت.',
+                    icon: 'success',
+                    background: '#1e293b',
+                    color: '#fff',
+                    confirmButtonColor: '#FF416C',
+                    confirmButtonText: 'إغلاق'
+                }).then(() => {
+                    document.getElementById('contactForm').reset();
+                });
+            }, 1000);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+
+<html>
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <title></title>
+        <meta name="description" content="  وصف الموقع">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="css1.css">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    </head>
+    <body>
+        <nav>
+            <div class="logo">هول ان للغولف</div>
+            <ul>
+                <li><a href="about.html">عن النادي</a></li>
+                <li class="dropdown">
+                    <a href="facilities.html">المرافق</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="club.html">النادي</a></li>
+                        <li><a href="hotel.html">الفندق</a></li>
+                        <li><a href="restaurant.html">المطعم</a></li>
+                        <li><a href="shop.html">المتجر</a></li>
+                        <li><a href="activities.html">أنشطة اخرى</a></li>
+                    </ul>
+                </li>
+                <li class="dropdown">
+                    <a href="offers.html">العروض</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="offers.html#five">حزم خماسية</a></li>
+                        <li><a href="offers.html#triple">حزم ثلاثية</a></li>
+                        <li><a href="offers.html#special">حزم خاصة</a></li>
+                    </ul>
+                </li>
+                <li><a href="contact.html">التواصل</a></li>
+                <li><a href="booking.html" class="btn-primary">الحجز الآن</a></li>
+            </ul>
+        </nav>
+        <section class="hero">
+            <div class="hero-content">
+                <h1>استمتع بتجربة غولف استثنائية</h1>
+                <p>نادي عالمي بمرافق فاخرة ومساحات خضراء خلابة</p>
+                <div class="cta-buttons">
+                    <a href="facilities.html" class="btn btn-primary">استكشف المرافق</a>
+                    <a href="booking.html" class="btn btn-outline">جولة افتراضية</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="facilities">
+            <div class="section-title">
+                <h2>مرافق النادي</h2>
+            </div>
+            <div class="facilities-grid">
+                <div class="facility-card">
+                    <div class="card-image" style="background-image: url('image/3.jpg');">
+                        <div class="card-overlay">
+                            <h3>النادي الرئيسي</h3>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <p>صالة فاخرة بتصميم عصري وخدمات مميزة</p>
+                        <a href="club.html" class="btn btn-outline">تفاصيل</a>
+                    </div>
+                </div>
+                <!-- Repeat similar cards for other facilities -->
+                <div class="facility-card">
+                    <div class="card-image" style="background-image: url('image/4.jpg');">
+                        <div class="card-overlay">
+                            <h3>الملعب</h3>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <p>صالة فاخرة بتصميم عصري وخدمات مميزة</p>
+                        <a href="club.html" class="btn btn-outline">تفاصيل</a>
+                    </div>
+                </div>
+                <!-- Repeat similar cards for other facilities -->
+            </div>
+        </section>
+    
+        <footer>
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>اتصل بنا</h4>
+                    <p>العنوان: مدينة العقبة الأردن</p>
+                    <p>الهاتف: +962 123 456 789</p>
+                </div>
+                <div class="footer-section">
+                    <h4>روابط سريعة</h4>
+                    <ul>
+                        <li><a href="about.html">عن النادي</a></li>
+                        <li><a href="offers.html">العروض</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>تابعنا</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-snapchat"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2025 نادي الجولف. جميع الحقوق محفوظة</p>
+            </div>
+        </footer>
+    
+        <div class="back-to-top"><i class="fas fa-arrow-up"></i></div>
+        <script src="js/main.js"></script>
+     
+<a href="javascript:history.back()" style="position: fixed; top: 20px; left: 20px; background-color: rgba(255,255,255,0.9); color: #333; padding: 10px 20px; border-radius: 30px; text-decoration: none; z-index: 9999; font-family: Tajawal, Arial, sans-serif; font-weight:bold; box-shadow: 0 4px 10px rgba(0,0,0,0.2); transition: all 0.3s ease; border: 1px solid #ccc; font-size: 16px;" onmouseover="this.style.backgroundColor='#e41313'; this.style.color='white';" onmouseout="this.style.backgroundColor='rgba(255,255,255,0.9)'; this.style.color='#333';">
+    &larr; العودة للخلف
+</a>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    document.querySelectorAll("form").forEach(form => {
+        form.addEventListener("submit", function(e) {
+            e.preventDefault();
+            Swal.fire({
+                title: 'تأكيد!',
+                text: 'تمت العملية بنجاح',
+                icon: 'success',
+                confirmButtonText: 'حسناً',
+                confirmButtonColor: '#e41313'
+            });
+            form.reset();
+        });
+    });
+});
+</script>
+    </body>
+</html>

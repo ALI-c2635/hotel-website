@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مرافقنا - نادي الجولف</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css2.css">
+    <style>
+        :root {
+            --primary: #c31432;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Tajawal', sans-serif; }
+        
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            padding: 1rem 5%;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo { font-size: 1.8rem; font-weight: 700; color: #fff; }
+        nav ul { display: flex; gap: 2rem; list-style: none; align-items: center; }
+        nav a { color: #fff; text-decoration: none; font-weight: 500; transition: 0.3s; }
+        nav a:hover { color: var(--primary); }
+
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://png.pngtree.com/thumb_back/fw800/background/20230924/pngtree-a-golf-course-with-a-green-grass-and-trees-image_13356194.jpg') center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+        }
+        .hero-content h1 { font-size: 4rem; margin-bottom: 20px; text-shadow: 2px 4px 10px rgba(0,0,0,0.5); }
+        .hero-content p { font-size: 1.5rem; opacity: 0.9; }
+
+        .back-btn {
+            position: fixed;
+            top: 25px;
+            right: 25px;
+            background: rgba(255,255,255,0.1);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 30px;
+            text-decoration: none;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+            transition: all 0.3s ease;
+            font-weight: bold;
+            z-index: 1001;
+        }
+        .back-btn:hover { background: var(--primary); transform: translateX(-5px); }
+
+        .btn-primary { 
+            background: var(--primary); 
+            padding: 10px 25px; 
+            border-radius: 5px; 
+            color: white !important; 
+        }
+
+        @media (max-width: 768px) {
+            .hero-content h1 { font-size: 2.5rem; }
+            nav ul { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <a href="javascript:history.back()" class="back-btn">
+        <i class="fas fa-arrow-right"></i> العودة للخلف
+    </a>
+
+    <nav>
+        <div class="logo">نادي الجولف</div>
+        <ul>
+            <li><a href="about.html">الملعب</a></li>
+            <li><a href="offers.html">العروض</a></li>
+            <li><a href="contact.html">التواصل</a></li>
+            <li><a href="booking.html" class="btn-primary">الحجز الآن</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>تعرف على مرافقنا</h1>
+            <p>نادي عالمي بمرافق فاخرة وخدمات متكاملة</p>
+        </div>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</body>
+</html>

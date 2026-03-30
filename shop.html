@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>متجر</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #e0e0e0;
+            text-align: center;
+        }
+        .container {
+            padding: 20px;
+        }
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+        .button {
+            background-color: #f44336;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            display: inline-block;
+            margin: 10px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>متجرنا الإلكتروني</h1>
+        <img src="https://th.bing.com/th/id/OIP.K8kR_Kujx4FkgeXtovcHugHaE8?rs=1&pid=ImgDetMain" alt="متجر">
+        <p>تسوق أحدث المنتجات بأسعار تنافسية.</p>
+       
+        <form action="#" method="post">
+            <label for="name">الاسم:</label>
+            <input type="text" id="name" name="name" required>
+    
+            <label for="email">البريد الإلكتروني:</label>
+            <input type="email" id="email" name="email" required>
+    
+            <label for="phone">رقم الهاتف:</label>
+            <input type="tel" id="phone" name="phone" required>
+    
+            <label for="date">تاريخ الحجز:</label>
+            <input type="date" id="date" name="date" required>
+    
+            <input type="submit" value="احجز الآن">
+        </form>
+    
+    </div>
+<a href="javascript:history.back()" style="position: fixed; top: 20px; left: 20px; background-color: rgba(255,255,255,0.9); color: #333; padding: 10px 20px; border-radius: 30px; text-decoration: none; z-index: 9999; font-family: Tajawal, Arial, sans-serif; font-weight:bold; box-shadow: 0 4px 10px rgba(0,0,0,0.2); transition: all 0.3s ease; border: 1px solid #ccc; font-size: 16px;" onmouseover="this.style.backgroundColor='#e41313'; this.style.color='white';" onmouseout="this.style.backgroundColor='rgba(255,255,255,0.9)'; this.style.color='#333';">
+    &larr; العودة للخلف
+</a>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    document.querySelectorAll("form").forEach(form => {
+        form.addEventListener("submit", function(e) {
+            e.preventDefault();
+            Swal.fire({
+                title: 'تأكيد!',
+                text: 'تمت العملية بنجاح',
+                icon: 'success',
+                confirmButtonText: 'حسناً',
+                confirmButtonColor: '#e41313'
+            });
+            form.reset();
+        });
+    });
+});
+</script>
+</body>
+</html>

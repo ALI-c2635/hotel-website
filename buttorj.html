@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تواصل معنا</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f8f8f8;
+            text-align: center;
+            padding: 20px;
+        }
+        img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+        }
+        .button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            display: inline-block;
+            margin: 10px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <h1>تواصل معنا</h1>
+    <img src="contact.jpg" alt="تواصل">
+    <p>نحن هنا لمساعدتك. تواصل معنا لأي استفسارات.</p>
+    <a href="#" class="button">اتصل بنا</a>
+    <a href="#" class="button">راسلنا</a>
+<a href="javascript:history.back()" style="position: fixed; top: 20px; left: 20px; background-color: rgba(255,255,255,0.9); color: #333; padding: 10px 20px; border-radius: 30px; text-decoration: none; z-index: 9999; font-family: Tajawal, Arial, sans-serif; font-weight:bold; box-shadow: 0 4px 10px rgba(0,0,0,0.2); transition: all 0.3s ease; border: 1px solid #ccc; font-size: 16px;" onmouseover="this.style.backgroundColor='#e41313'; this.style.color='white';" onmouseout="this.style.backgroundColor='rgba(255,255,255,0.9)'; this.style.color='#333';">
+    &larr; العودة للخلف
+</a>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    document.querySelectorAll("form").forEach(form => {
+        form.addEventListener("submit", function(e) {
+            e.preventDefault();
+            Swal.fire({
+                title: 'تأكيد!',
+                text: 'تمت العملية بنجاح',
+                icon: 'success',
+                confirmButtonText: 'حسناً',
+                confirmButtonColor: '#e41313'
+            });
+            form.reset();
+        });
+    });
+});
+</script>
+</body>
+</html>

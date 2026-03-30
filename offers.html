@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أقوى العروض - نادي الجولف</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #FFB75E; /* Gold */
+            --secondary: #ED8F03;
+            --bg-dark: #0f172a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--bg-dark), #1e293b);
+            min-height: 100vh;
+            color: white;
+            padding: 50px 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        .exit-btn {
+            position: fixed;
+            top: 30px;
+            left: 30px;
+            width: 50px;
+            height: 50px;
+            background: rgba(255,255,255,0.1);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 1.5rem;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+            transition: all 0.3s ease;
+            z-index: 100;
+        }
+
+        .exit-btn:hover {
+            background: #ff4757;
+            transform: scale(1.1) rotate(90deg);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 15px;
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            color: #cbd5e1;
+        }
+
+        .offers-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .offer-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            width: 320px;
+            padding: 40px 30px;
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .offer-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+        }
+
+        .offer-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 183, 94, 0.3);
+        }
+
+        .card-icon {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+            background: rgba(255, 183, 94, 0.1);
+            width: 80px;
+            height: 80px;
+            line-height: 80px;
+            border-radius: 50%;
+            margin: 0 auto 20px auto;
+        }
+
+        .offer-card h2 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+
+        .offer-card p {
+            color: #94a3b8;
+            font-size: 1.1rem;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        .offer-code {
+            display: inline-block;
+            background: linear-gradient(45deg, rgba(255,183,94,0.2), rgba(237,143,3,0.2));
+            color: var(--primary);
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+            border: 1px dashed var(--primary);
+        }
+
+        .popular-tag {
+            position: absolute;
+            top: 20px;
+            right: -30px;
+            background: #ef4444;
+            color: white;
+            padding: 5px 30px;
+            transform: rotate(45deg);
+            font-weight: bold;
+            font-size: 0.9rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        @media (max-width: 768px) {
+            .exit-btn {
+                top: 15px;
+                left: 15px;
+                width: 40px;
+                height: 40px;
+                font-size: 1.2rem;
+            }
+            .header h1 { font-size: 2.2rem; }
+            .offers-container { flex-direction: column; align-items: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Exit / Back button -->
+    <a href="javascript:history.back()" class="exit-btn" title="الخروج">
+        <i class="fas fa-times"></i>
+    </a>
+
+    <div class="header">
+        <h1>حصرياً لرواد وعشاق الجولف</h1>
+        <p>اغتنم الفرصة، ووفر أكثر مع باقاتنا المميزة لهذا الموسم</p>
+    </div>
+
+    <div class="offers-container">
+        
+        <!-- Offer 1 -->
+        <div class="offer-card" id="triple">
+            <div class="card-icon"><i class="fas fa-golf-ball"></i></div>
+            <h2>الباقة الثلاثية</h2>
+            <p>استمتع بثلاث جولات كاملة في ملاعبنا بأجواء ممتعة وتوفير رائع بقيمة 15%.</p>
+            <div class="offer-code" title="استخدم هذا الكود عند الحجز">جولف</div>
+        </div>
+
+        <!-- Offer 2 -->
+        <div class="offer-card" id="five">
+            <div class="popular-tag">الأكثر طلباً</div>
+            <div class="card-icon"><i class="fas fa-trophy"></i></div>
+            <h2>الباقة الخماسية</h2>
+            <p>مثالية للمحترفين. خمس جولات مميزة مع إمكانية استخدام بعض المرافق مجاناً بقيمة توفير 25%.</p>
+            <div class="offer-code" title="استخدم هذا الكود عند الحجز">GOLF20</div>
+        </div>
+
+        <!-- Offer 3 -->
+        <div class="offer-card" id="special">
+            <div class="card-icon"><i class="fas fa-gem"></i></div>
+            <h2>باقة كبار الشخصيات VIP</h2>
+            <p>استمتع ببرنامج خاص يشمل المطعم الفاخر والتنقلات وميدان اللعب المفتوح بحسم يصل إلى 30%.</p>
+            <div class="offer-code" title="استخدم هذا الكود عند الحجز">VIP2025</div>
+        </div>
+
+    </div>
+
+</body>
+</html>

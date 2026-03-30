@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>احجز الآن - نادي الجولف الفاخر</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <style>
+        :root {
+            --primary: #c31432;
+            --secondary: #240b36;
+            --accent: #f8c291;
+            --bg-color: #0f0c29;
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--bg-color), #302b63, var(--secondary));
+            min-height: 100vh;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+            position: relative;
+        }
+
+        /* Abstract shapes */
+        .shape {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: 0;
+        }
+        .shape-1 { background: #c31432; width: 300px; height: 300px; top: -50px; right: -50px; }
+        .shape-2 { background: #8e2de2; width: 400px; height: 400px; bottom: -150px; left: -100px; }
+
+        .back-btn {
+            position: fixed;
+            top: 25px;
+            right: 25px;
+            background: var(--glass-bg);
+            color: #fff;
+            padding: 12px 25px;
+            border-radius: 30px;
+            text-decoration: none;
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: bold;
+            z-index: 10;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateX(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .booking-container {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 50px;
+            width: 100%;
+            max-width: 600px;
+            z-index: 1;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+            animation: fadeIn 1s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(to right, #ff416c, #ff4b2b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #ccc;
+            font-size: 1.1rem;
+        }
+
+        .input-group {
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .input-group i {
+            position: absolute;
+            top: 50%;
+            right: 15px;
+            transform: translateY(-50%);
+            color: #aaa;
+            font-size: 1.2rem;
+            transition: color 0.3s;
+        }
+
+        .input-field {
+            width: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid var(--glass-border);
+            padding: 15px 50px 15px 20px;
+            border-radius: 12px;
+            color: white;
+            font-size: 1.1rem;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .input-field:focus {
+            border-color: #ff416c;
+            box-shadow: 0 0 15px rgba(255, 65, 108, 0.3);
+            background: rgba(0, 0, 0, 0.6);
+        }
+
+        .input-field:focus + i {
+            color: #ff416c;
+        }
+
+        .input-field::placeholder {
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        input[type="date"]::-webkit-calendar-picker-indicator {
+            filter: invert(1);
+            cursor: pointer;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: linear-gradient(to right, #ff416c, #ff4b2b);
+            color: white;
+            border: none;
+            padding: 16px;
+            border-radius: 12px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 20px rgba(255, 65, 108, 0.3);
+            margin-top: 10px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 15px 25px rgba(255, 65, 108, 0.5);
+        }
+        
+        .submit-btn:active {
+            transform: translateY(1px);
+        }
+
+        @media (max-width: 768px) {
+            .booking-container {
+                padding: 30px 20px;
+            }
+            .header h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="shape shape-1"></div>
+    <div class="shape shape-2"></div>
+
+    <a href="javascript:history.back()" class="back-btn">
+        <i class="fas fa-arrow-right"></i> العودة للخلف
+    </a>
+
+    <div class="booking-container">
+        <div class="header">
+            <h1>احجز مقعدك الآن</h1>
+            <p>استمتع بتجربة فريدة في أرقى الملاعب، نحن بانتظارك!</p>
+        </div>
+
+        <form id="bookingForm">
+            <div class="input-group">
+                <input type="text" id="name" class="input-field" placeholder="الاسم الكامل" required>
+                <i class="fas fa-user"></i>
+            </div>
+
+            <div class="input-group">
+                <input type="email" id="email" class="input-field" placeholder="البريد الإلكتروني" required>
+                <i class="fas fa-envelope"></i>
+            </div>
+
+            <div class="input-group">
+                <input type="tel" id="phone" class="input-field" placeholder="رقم الهاتف" required>
+                <i class="fas fa-phone"></i>
+            </div>
+
+            <div class="input-group">
+                <input type="date" id="date" class="input-field" required>
+                <i class="fas fa-calendar-alt"></i>
+            </div>
+
+            <button type="submit" class="submit-btn"><i class="fas fa-check-circle"></i> تأكيد الحجز</button>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById('bookingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const btn = document.querySelector('.submit-btn');
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> جاري المعالجة...';
+            btn.style.opacity = '0.8';
+            
+            setTimeout(() => {
+                btn.innerHTML = '<i class="fas fa-check-circle"></i> تأكيد الحجز';
+                btn.style.opacity = '1';
+                
+                Swal.fire({
+                    title: 'اكتمل الحجز!',
+                    text: 'تم استلام طلبك بنجاح، سنتواصل معك قريباً لتأكيد الموعد.',
+                    icon: 'success',
+                    background: '#1a1a2e',
+                    color: '#fff',
+                    confirmButtonColor: '#ff416c',
+                    confirmButtonText: 'حسناً، شكراً!',
+                    backdrop: `rgba(0,0,0,0.8)`
+                }).then(() => {
+                    document.getElementById('bookingForm').reset();
+                });
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
